@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="description" content="道德經 · 沉浸式阅读 — 八十一章原文与白话译文，星云随章而变" />
+  <title>道德經 · 沉浸式阅读</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305060a'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23c9a96a' font-family='serif'%3E道%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="mode-vertical size-m">
+  <!-- 星云背景 -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <!-- 章节主题字水印 -->
+  <div id="glyph" class="glyph" aria-hidden="true"></div>
+
+  <!-- 入口页 -->
+  <section id="landing" class="landing">
+    <h1 class="landing-title">道德經</h1>
+    <p class="landing-sub">道可道，非常道</p>
+    <button id="btn-enter" class="enter-btn" aria-label="进入阅读">入</button>
+  </section>
+
+  <!-- 顶栏 -->
+  <header id="topbar" class="topbar hidden">
+    <div class="brand">道德經</div>
+    <div class="top-actions">
+      <button id="btn-settings" class="icon-btn" title="设置" aria-label="设置">字</button>
+      <button id="btn-toc" class="icon-btn" title="目录" aria-label="目录">目</button>
+    </div>
+  </header>
+
+  <!-- 阅读区 -->
+  <main id="reader" class="reader hidden">
+    <div id="chapter" class="chapter" aria-live="polite"></div>
+    <button id="nav-prev" class="edge-nav edge-prev" aria-label="上一章">‹</button>
+    <button id="nav-next" class="edge-nav edge-next" aria-label="下一章">›</button>
+  </main>
+
+  <!-- 底栏 -->
+  <footer id="bottombar" class="bottombar hidden">
+    <button id="btn-trans" class="icon-btn" title="白话译文" aria-label="白话译文">译</button>
+    <div class="progress" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+    <div id="chap-indicator" class="chap-indicator"></div>
+  </footer>
+
+  <!-- 译文面板 -->
+  <aside id="trans-panel" class="trans-panel" hidden>
+    <div class="trans-head">
+      <span id="trans-title"></span>
+      <button id="btn-trans-close" class="icon-btn small" aria-label="关闭译文">合</button>
+    </div>
+    <div id="trans-body" class="trans-body"></div>
+  </aside>
+
+  <!-- 目录 -->
+  <div id="toc" class="toc" hidden>
+    <div class="toc-inner">
+      <div class="toc-head">
+        <span class="toc-title">目錄</span>
+        <button id="btn-toc-close" class="icon-btn" aria-label="关闭目录">合</button>
+      </div>
+      <div id="toc-body" class="toc-body"></div>
+    </div>
+  </div>
+
+  <!-- 设置 -->
+  <div id="settings" class="settings" hidden>
+    <div class="settings-inner">
+      <div class="settings-row">
+        <span class="settings-label">排版</span>
+        <div class="settings-opts" data-key="mode">
+          <button data-value="vertical" class="opt-btn">竖排</button>
+          <button data-value="horizontal" class="opt-btn">横排</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">字号</span>
+        <div class="settings-opts" data-key="size">
+          <button data-value="s" class="opt-btn">小</button>
+          <button data-value="m" class="opt-btn">中</button>
+          <button data-value="l" class="opt-btn">大</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
